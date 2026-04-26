@@ -14,19 +14,26 @@ INSERT INTO public.courses (code, title, department, faculty) VALUES
   ('BIOL 121', 'Genetics, Evolution, and Ecology', 'Biology', 'Science'),
   ('ENGL 110', 'Approaches to Literature and Culture', 'English', 'Arts');
 
--- Note: Exam seed data requires:
--- 1. An admin user to be created first (uploaded_by field)
--- 2. Files to be uploaded to Supabase Storage
---
--- Example after creating admin user and uploading files:
--- INSERT INTO public.exams (course_id, year, term, exam_type, instructor, file_url, has_solutions, uploaded_by)
--- VALUES (
---   (SELECT id FROM public.courses WHERE code = 'MATH 100'),
---   2023,
---   'W2',
---   'final',
---   'Dr. Smith',
---   'https://your-project.supabase.co/storage/v1/object/public/exams/math100-2023w2-final.pdf',
---   false,
---   'your-admin-user-uuid'
--- );
+-- Sample exams (hardcoded for testing)
+INSERT INTO public.exams (course_id, year, term, exam_type, instructor, file_url, has_solutions, uploaded_by)
+VALUES
+  (
+    (SELECT id FROM public.courses WHERE code = 'MATH 100'),
+    2015,
+    'W1',
+    'final',
+    'UBC Mathematics',
+    'https://ffhgrewmxzuqwuyimmlq.supabase.co/storage/v1/object/public/exams/100+180_2015WT1.pdf',
+    false,
+    'system'
+  ),
+  (
+    (SELECT id FROM public.courses WHERE code = 'MATH 100'),
+    2016,
+    'W1',
+    'final',
+    'UBC Mathematics',
+    'https://ffhgrewmxzuqwuyimmlq.supabase.co/storage/v1/object/public/exams/100+180_2016WT1.pdf',
+    false,
+    'system'
+  );
