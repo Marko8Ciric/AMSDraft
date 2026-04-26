@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AMS Exam Database
 
-## Getting Started
+A web application for UBC students to browse and download past exams from the AMS Tutoring archive.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router
+- React 19
+- Tailwind CSS 4
+- Supabase for Postgres and storage
+- Vercel for hosting
+
+## Local Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy the environment file and add your Supabase values from `Settings > API`:
+
+```bash
+cp .env.example .env.local
+```
+
+3. In Supabase SQL Editor, run:
+
+- [supabase/schema.sql](/Users/markociric/Desktop/AMSDRAFT/supabase/schema.sql)
+- [supabase/seed.sql](/Users/markociric/Desktop/AMSDRAFT/supabase/seed.sql) if you want sample courses
+
+4. In Supabase Storage:
+
+- Create a bucket named `exams`
+- Set the bucket to `Public`
+- Run [supabase/storage-policies.sql](/Users/markociric/Desktop/AMSDRAFT/supabase/storage-policies.sql)
+
+5. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Access Model
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- The login screen only checks whether the email ends in `@student.ubc.ca` or `@ubc.ca`.
+- It does not verify ownership of the mailbox.
+- `@ubc.ca` addresses are treated as admin inside the app UI.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploying to Vercel
 
-## Learn More
+1. Push the repo to GitHub.
+2. Import it into Vercel.
+3. Add these environment variables in the Vercel project:
 
-To learn more about Next.js, take a look at the following resources:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Deploy.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Route protection is handled through [src/proxy.ts](/Users/markociric/Desktop/AMSDRAFT/src/proxy.ts).
+- Uploaded exam files are stored in the `exams` bucket in Supabase Storage.
+- This setup is intentionally lightweight and convenience-focused rather than secure identity verification.
